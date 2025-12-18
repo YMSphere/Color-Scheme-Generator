@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+/* font-family: "Inter", sans-serif; */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--BODY-BG);
+    min-width: 500px;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    /* BODY */
+    --BODY-BG: #fff;
+
+    /* TYPOGRAPHY */
+    --MAIN-TXT-COLOR: #111827;
+    --BTN-TXT_COLOR: #374151;
+    --HEX-TXT-COLOR: #2B283A;
+
+    /* BUTTON-BG && SELECT-BG && INPUT-BG */
+    --BUTTON-BG-COLOR: #fff;
+    --SELECT-BG-COLOR: #fff;
+    --INPUT-BG-COLOR: #fff;
+
+    /* CHECKMARK-SVG */
+    --CHECKMARK-SVG: url("./images/Check-light.svg");
+
+    /* HOVER */
+    --SELECT-HOVER: hsl(0, 0%, 98%);
+    --BTN-SELECT-HOVER: 2px solid hsl(216, 12%, 80%);
+    --SELECT-BTN-BG-COLOR-HOVER: #fff;
+}
+
+@media(prefers-color-scheme: dark) {
+    :root {
+        /* BODY */
+        --BODY-BG: #1F2937;
+        
+        /* TYPOGRAPHY */
+        --MAIN-TXT-COLOR: #fff;
+        --BTN-TXT_COLOR: #fff;
+        --HEX-TXT-COLOR: #D5D4D8;
+        
+        /* BUTTON-BG && SELECT-BG && INPUT-BG */
+        --BUTTON-BG-COLOR: #1F2937;
+        --SELECT-BG-COLOR: #1F2937;
+        --INPUT-BG-COLOR: #1F2937;
+        
+        /* CHECKMARK-SVG */
+        --CHECKMARK-SVG: url("./images/Check-dark.svg");
+        
+        /* HOVER */
+        --SELECT-HOVER: hsl(215, 28%, 20%);
+        --BTN-SELECT-HOVER: 1px solid hsl(216, 12%, 80%); 
+        --SELECT-BTN-BG-COLOR-HOVER: #3D4B60;
+    }
+
+
+}
+
+
+/* || DISPLAY: GRID */
+
+.set-up {
+    display: grid;
+    grid-template-columns: auto 0.75em 312px 1fr auto;
+    grid-template-areas: 
+    "color . select . button"
+    ;
+    padding: 1.5em 0.875em 1.5em;
+}
+
+#input-color {
+    grid-area: color;
+}
+
+select {
+    grid-area: select;
+}
+
+#get-scheme {
+    grid-area: button;
+}
+
+
+
+.color-scheme {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 100px);
+    text-align: center;
+}
+
+
+.color-container {
+    grid-row: span 6;
+}
+
+
+
+/* || LAYOUT */
+
+#input-color {
+    min-width: 61px;
+    height: 42px;
+    background-color: var(--INPUT-BG-COLOR);
+    border: none;
+}
+
+#input-color::-webkit-color-swatch-wrapper {
+    margin: 0;
+    padding: 0;
+}
+
+#input-color::-webkit-color-swatch {
+    border-radius: 4px;
+    border: 1px solid #D1D5DB;
+    box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.051);
+}
+
+select, #get-scheme  {
+    border: 1px solid #D1D5DB;
+    box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.051);
+    height: 42px;
+}
+
+select {
+    padding:0.5625em 1em 0.5625em 0.8125em;   
+
+    justify-content: space-between;
+    align-items: center;
+
+    &, &::picker(select) {
+        appearance: base-select;
+        border-radius: 6px;
+        line-height: 1.5;
+        background-color: var(--SELECT-BG-COLOR);
+        border-radius: 6px;
+    }
+
+    &::picker(select) {
+        margin-top: 4px;
+        border: 1px solid #D1D5DB;
+        box-shadow: 0px 0px 0px 1px #0000000D;
+        box-shadow: 0px 4px 6px -2px #0000000D;
+        box-shadow: 0px 10px 15px -3px #0000001A;
+    }
+
+    &::picker-icon {
+        display: none;
+    }
+
+    option {
+        color: var(--MAIN-TXT-COLOR);
+        background-color: var(--SELECT-BG-COLOR);
+        border: none;
+        padding: 0.75em 0.5em;
+    }
+
+    option::checkmark {
+        order: 1;
+        margin: 0 0 0 auto;
+        content: var(--CHECKMARK-SVG);
+    }
+
+    .picker {
+        color: #9CA3AF;
+        transition: rotate 0.3s ease;
+    
+        :open &{
+            rotate: 180deg;
+        }
+    }
+}
+
+#get-scheme {
+    background-color: var(--BUTTON-BG-COLOR);
+    border-radius: 4px;
+    padding: 1.0833em 0.91666em;
+}
+
+
+.hex-color {
+    padding-top: 1.2em;
+}
+
+
+
+/* || HOVER */
+
+#input-color:hover, #input-color:focus {
+    transform: scale(1.05);
+}
+
+#input-color::-webkit-color-swatch:hover,
+#input-color::-webkit-color-swatch:focus {
+    border: 3px solid hsl(216, 12%, 70%);
+    cursor: pointer;
+}
+
+select {
+    option:hover, option:focus {
+        background-color: var(--SELECT-HOVER);
+        font-weight: 600;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+}
+
+:is(select, #get-scheme):hover,
+:is(select, #get-scheme):focus {
+    background-color: var(--SELECT-BTN-BG-COLOR-HOVER);
+    color: var(--MAIN-TXT-COLOR);
+    border: var(--BTN-SELECT-HOVER);
+    cursor: pointer;
+}
+
+/* || TYPOGRAPHY */
+
+select, #get-scheme {
+    font-family: inherit;
+}
+
+select {
+    color: var(--MAIN-TXT-COLOR);
+    font-size: 1rem;
+}
+
+#get-scheme {
+    color: var(--BTN-TXT_COLOR);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.hex-color {
+    color: var(--HEX-TXT-COLOR);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+
+
+/* || MEDIA-QUERIES */
+@media (max-width: 600px) {
+    .set-up {
+        grid-template-columns: 61px auto auto;
+        grid-template-areas: 
+        "color select button"
+        ;
+        column-gap: 0.75em;
+    }
+}
+
+
+@media (min-width: 1200px) {
+
+    /* || DISPLAY: GRID */
+
+    .set-up {
+        grid-template-columns: auto 1em 365px 1fr auto;
+        padding: 2em 1em 2em;
+    }
+
+    .color-scheme {
+        grid-template-rows: repeat(7, 80px);
+    }
+
+    .color-container {
+        grid-row: span 7;
+    }
+
+    
+    
+    /* || LAYOUT */
+    
+    #input-color {
+        width: 70px;
+    }
+    
+    #input-color::-webkit-color-swatch {
+        border-radius: 6px;
+        border: 1px solid #D1D5DB;
+        box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.051);
+    }
+    
+    #input-color, select, #get-scheme {
+        height: 50px;
+    }
+    
+    #get-scheme {
+        padding: 0.875em 1em;
+    }
+    
+    .hex-color {
+        padding-top: 1.2em;
+    }
+
+
+
+    /* || TYPOGRAPHY */
+
+    .hex-color {
+        font-size: 1rem;
+    }
+
+    select {
+        font-size: 1.25rem;
+    }
+
+    #get-scheme {
+        font-size: 1rem;
+    }
+
+}

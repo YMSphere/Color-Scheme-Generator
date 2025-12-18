@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./index.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Color Scheme Generator</title>
+</head>
+<body>
+
+    <main>
+
+        <form class="set-up" id="set-up">
+
+            <input type="color" name="color" id="input-color" value="#ff9924">
+            
+            <select name="scheme-option" id="scheme-option">
+
+                <button class="selector-btn">
+                    <selectedcontent></selectedcontent>
+                    <i class="fa-solid fa-angle-down picker"></i>
+                </button>
+                <option value="monochrome">Monochrome</option>
+                <option value="monochrome-dark">Monochrome-dark</option>
+                <option value="monochrome-light">Monochrome-light</option>
+                <option value="analogic">Analogic</option>
+                <option value="complement">Complement</option>
+                <option value="analogic-complement">Analogic-complement</option>
+                <option value="triad">Triad</option>
+
+            </select>
+
+            <button type="submit" id="get-scheme">Get color scheme</button>
+
+        </form>
+
+        <section class="color-scheme">
+
+            <div class="color-container" id="container-1"></div>
+            <div class="color-container" id="container-2"></div>
+            <div class="color-container" id="container-3"></div>
+            <div class="color-container" id="container-4"></div>
+            <div class="color-container" id="container-5"></div>
+
+            <p class="hex-color"></p>
+            <p class="hex-color"></p>
+            <p class="hex-color"></p>
+            <p class="hex-color"></p>
+            <p class="hex-color"></p>
+
+        </section>
+
+    </main>
+    
+    <script src="./index.js"></script>
+</body>
+</html>
